@@ -43,12 +43,21 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.viewinterop.AndroidView
+import com.google.android.gms.ads.AdRequest
+import com.google.android.gms.ads.AdSize
+import com.google.android.gms.ads.AdView
+import com.google.android.gms.ads.MobileAds
 import org.json.JSONArray
 import org.json.JSONObject
+
+// ID de banner de AdMob
+private const val ADMOB_BANNER_ID = "ca-app-pub-4285091066134599/5673864891"
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        MobileAds.initialize(this) {}
         setContent {
             MaterialTheme {
                 Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
@@ -57,6 +66,20 @@ class MainActivity : ComponentActivity() {
             }
         }
     }
+}
+
+@Composable
+private fun AdmobFooterBanner(modifier: Modifier = Modifier) {
+    AndroidView(
+        modifier = modifier.fillMaxWidth(),
+        factory = { context ->
+            AdView(context).apply {
+                setAdSize(AdSize.BANNER)
+                adUnitId = ADMOB_BANNER_ID
+                loadAd(AdRequest.Builder().build())
+            }
+        }
+    )
 }
 
 private enum class Screen {
@@ -321,7 +344,13 @@ private fun HomeScreen(
     onStart: () -> Unit,
     onOpenHistory: () -> Unit
 ) {
-    Scaffold { padding ->
+    Scaffold(
+        bottomBar = {
+            Surface(shadowElevation = 2.dp) {
+                AdmobFooterBanner()
+            }
+        }
+    ) { padding ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -332,7 +361,7 @@ private fun HomeScreen(
         ) {
             Spacer(modifier = Modifier.height(12.dp))
             Text(
-                text = "Kapicú",
+                text = "ApuntaTu",
                 style = MaterialTheme.typography.headlineLarge,
                 fontWeight = FontWeight.Bold
             )
@@ -448,7 +477,13 @@ private fun GameScreen(
     var roundTeam1 by remember { mutableStateOf("") }
     var roundTeam2 by remember { mutableStateOf("") }
 
-    Scaffold { padding ->
+    Scaffold(
+        bottomBar = {
+            Surface(shadowElevation = 2.dp) {
+                AdmobFooterBanner()
+            }
+        }
+    ) { padding ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -638,7 +673,13 @@ private fun HistoryScreen(
     onClearHistory: () -> Unit,
     onBack: () -> Unit
 ) {
-    Scaffold { padding ->
+    Scaffold(
+        bottomBar = {
+            Surface(shadowElevation = 2.dp) {
+                AdmobFooterBanner()
+            }
+        }
+    ) { padding ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
