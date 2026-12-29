@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="kapicu_primary">#0B57D0</color>
+    <color name="kapicu_background">#F8F9FC</color>
+    <color name="kapicu_surface">#FFFFFF</color>
+    <color name="kapicu_on_primary">#FFFFFF</color>
+    <color name="kapicu_on_surface">#1A1A2E</color>
+</resources>

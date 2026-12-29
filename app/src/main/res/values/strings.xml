@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Kapicú</string>
+    <string name="title_home">Kapicú</string>
+    <string name="subtitle">Marcador de dominó • 200 / 300 / 500 / 999</string>
+    <string name="btn_new_game">Nueva partida</string>
+    <string name="btn_history">Historial</string>
+    <string name="btn_tournaments">Torneos</string>
+    <string name="btn_leaderboard">Marcador en línea</string>
+    <string name="btn_settings">Ajustes</string>
+    <string name="label_goal">Meta de puntos</string>
+    <string name="label_mode">Modalidad</string>
+    <string name="mode_solo">Individual</string>
+    <string name="mode_dobles">Dobles 2v2</string>
+    <string name="label_team1">Equipo / Jugador 1</string>
+    <string name="label_team2">Equipo / Jugador 2</string>
+    <string name="label_no_history">Sin partidas aún</string>
+    <string name="msg_offline">Funciona sin conexión</string>
+    <string name="hint_name">Escribir nombre…</string>
+    <string name="btn_start">Iniciar</string>
+    <string name="btn_add_round">Agregar ronda</string>
+    <string name="btn_finish">Finalizar</string>
+    <string name="btn_save">Guardar</string>
+</resources>
